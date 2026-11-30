@@ -87,13 +87,21 @@ opened_image = cv2.morphologyEx(image, cv2.MORPH_OPEN, kernel)
 ```
 
 ```
-plt.imshow(cv2.cvtColor(opened_image, cv2.COLOR_BGR2RGB))  
+kernel = np.ones((0,5), np.uint8)
+opened_image = cv2.morphologyEx(image, cv2.MORPH_OPEN, kernel)
+plt.imshow(cv2.cvtColor(opened_image, cv2.COLOR_BGR2RGB))
 plt.title("Opening Operation")
 plt.axis('off')
+plt.show()
 ```
 
 ```
-closed_image = cv2.morphologyEx(image, cv2.MORPH_CLOSE, kernel)
+kernel = np.ones((0,5), np.uint8)
+opened_image = cv2.morphologyEx(image, cv2.MORPH_OPEN, kernel)
+plt.imshow(cv2.cvtColor(opened_image, cv2.COLOR_BGR2RGB))
+plt.title("Closing Operation")
+plt.axis('off')
+plt.show()
 ```
 
 ## Output:
@@ -109,6 +117,9 @@ closed_image = cv2.morphologyEx(image, cv2.MORPH_CLOSE, kernel)
 
 ## Opening Operation:
 
+<img width="512" height="532" alt="image" src="https://github.com/user-attachments/assets/2cf1c747-8426-4191-b787-d6ba50e1fcac" />
+
+
 * Original image is displayed.
 * Opened image is displayed.
 * Small foreground noise is removed.
@@ -118,6 +129,8 @@ closed_image = cv2.morphologyEx(image, cv2.MORPH_CLOSE, kernel)
 <img width="458" height="497" alt="image" src="https://github.com/user-attachments/assets/c699b53e-25f4-4b87-8e07-1abbefb76cbf" />
 
 ## Closing Operation:
+
+<img width="461" height="512" alt="image" src="https://github.com/user-attachments/assets/65d227bd-b3d9-4c6e-9b33-6235ced1a7c7" />
 
 * Original image is displayed.
 * Closed image is displayed.
